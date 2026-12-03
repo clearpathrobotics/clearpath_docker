@@ -110,15 +110,8 @@ services:
       - gz_fuel_cache_local:/var/cache/gz/fuel
 
   nav2:
-    image: cpr-nav2:${ROS_DISTRO:-jazzy}
+    image: ghcr.io/clearpathrobotics/clearpath_docker:${ROS_DISTRO:-jazzy}-nav2-latest
     container_name: cpr-nav2-${ROS_DISTRO:-jazzy}
-    build:
-      context: .
-      dockerfile: docker/cpr-nav2.Dockerfile
-      args:
-        ROS_DISTRO: ${ROS_DISTRO:-jazzy}
-        CPR_BASE_IMAGE: ghcr.io/clearpathrobotics/clearpath_docker
-        CPR_BASE_TAG: ${ROS_DISTRO:-jazzy}-dev-latest
     network_mode: host
     environment:
       SETUP_PATH: ${SETUP_PATH:-/etc/clearpath}
